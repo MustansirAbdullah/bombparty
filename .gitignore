@@ -1,0 +1,13 @@
+# Local saves and build output (the exe is on the Releases page)
+highscore.txt
+*.exe
+*.zip
+build/
+dist/
+*.spec
+__pycache__/
+venv/
+.venv/
+
+# Third-party sound, not redistributed
+game_over_original.wav
