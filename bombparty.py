@@ -12,6 +12,7 @@ class BombpartyGame:
         pygame.display.set_caption("Bombparty")
 
         self.load_assets()
+        self.high_score = 0  # kept across retries
         self.initialize_game_variables()
 
     def load_assets(self):
@@ -34,6 +35,9 @@ class BombpartyGame:
         self.correct_sound = pygame.mixer.Sound("correct.wav")
         self.wrong_sound = pygame.mixer.Sound("wrong.wav")
         self.game_over_sound = pygame.mixer.Sound("game_over.wav")
+        self.correct_sound.set_volume(0.25)
+        self.wrong_sound.set_volume(0.40)
+        self.game_over_sound.set_volume(0.20)
 
         # Load words
         with open("words.txt", "r") as file:
@@ -59,7 +63,7 @@ class BombpartyGame:
         self.timer_start = 10
         self.timer = self.timer_start
         self.score = 0
-        self.high_score = 0
+        self.used_words = set()
         self.lives = 3
         self.given_letters = ""
         self.game_over = False
@@ -163,9 +167,11 @@ class BombpartyGame:
             return
 
         self.reset_round()
+        clock.tick()  # don't count time spent on the start screen
 
         while running:
             if self.game_over:
+                clock.tick(30)  # keep the clock moving so a retry starts with a full timer
                 self.game_over_screen()
                 for event in pygame.event.get():
                     if event.type == pygame.QUIT:
@@ -188,7 +194,10 @@ class BombpartyGame:
                         running = False
                     if event.type == pygame.KEYDOWN:
                         if event.key == pygame.K_RETURN:
-                            if self.is_valid_word(self.current_word):
+                            if self.current_word.lower() in self.used_words:
+                                self.current_word = ""  # no life lost, but try another word
+                            elif self.is_valid_word(self.current_word):
+                                self.used_words.add(self.current_word.lower())
                                 self.play_sound(self.correct_sound)
                                 self.score += len(self.current_word)
                                 self.reset_round()
