@@ -2,17 +2,24 @@
 
 A fast word game for Windows, made with Python and pygame. The bomb shows two letters. Type a word that contains them before the fuse burns down.
 
-> **This is a legacy project.** I started it in 2023, when I was still figuring out how to turn a Python script into an exe. I'm now cleaning it up, starting with its bugs. The untouched script is in the first commit.
+> **This is a legacy project.** I started it in 2023, when I was still figuring out how to turn a Python script into an exe. In December 2026 I fixed its bugs, gave it a new look and put it on GitHub. The [original script](bombparty_original.py) is still here, bugs included.
 
 ## How to play
 
-Press `Space` to start, type a word and press `Enter`.
+| Key | Action |
+| --- | --- |
+| `Space` | Start |
+| Letters, `Backspace` | Type your word |
+| `Enter` | Submit |
+| `R` / `Q` | Retry / quit, on the game over screen |
 
-- Words need at least 4 letters and must contain the given letters.
-- You have 10 seconds for each word, and score one point per letter.
-- You have 3 lives. Running out of time or entering an invalid word costs one.
+- Words need at least 4 letters and must contain the letters on the bomb, side by side and in order.
+- You score one point per letter.
+- You have 3 lives. Running out of time or submitting an invalid word costs one.
 - You can't score the same word twice in a game.
-- On the game over screen, `R` retries and `Q` quits.
+- You start with 10 seconds. Each correct word takes 0.25 seconds off the next fuse, down to 4 seconds.
+
+Your high score is saved in `highscore.txt`, next to the game.
 
 ## Run from source
 
@@ -25,12 +32,19 @@ pip install -r requirements.txt
 python bombparty.py
 ```
 
-## Fixed so far
+To play the original, run `python bombparty_original.py` from the same folder.
 
-- The high score no longer resets on every retry.
-- Time spent on the start and game over screens no longer comes off the first timer.
-- The same word can't be reused forever.
-- The sounds are quieter.
+## What changed from the original
+
+| 2024 | 2026 |
+| --- | --- |
+| High score reset on every retry | Saved between games |
+| Time spent on menus came off your first fuse | Menus don't affect the timer |
+| The same word could be reused forever | Each word counts once |
+| Always 10 seconds | The fuse gets shorter as you play |
+| Black text on white | A bomb, burning fuse, explosions and screen shake |
+
+The game over sound was also replaced, and the others are quieter.
 
 ## Credits
 
