@@ -2,6 +2,8 @@
 
 A fast word game for Windows, made with Python and pygame. The bomb shows two letters. Type a word that contains them before the fuse burns down.
 
+![Gameplay](docs/gameplay.png)
+
 > **This is a legacy project.** I started it in 2023, when I was still figuring out how to turn a Python script into an exe. In December 2026 I fixed its bugs, gave it a new look and put it on GitHub. The [original script](bombparty_original.py) is still here, bugs included.
 
 ## How to play
@@ -20,6 +22,10 @@ A fast word game for Windows, made with Python and pygame. The bomb shows two le
 - You start with 10 seconds. Each correct word takes 0.25 seconds off the next fuse, down to 4 seconds.
 
 Your high score is saved in `highscore.txt`, next to the game.
+
+| Start | Boom |
+| --- | --- |
+| ![Start screen](docs/start.png) | ![Explosion](docs/explosion.png) |
 
 ## Run from source
 
