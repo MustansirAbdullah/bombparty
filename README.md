@@ -40,6 +40,14 @@ python bombparty.py
 
 To play the original, run `python bombparty_original.py` from the same folder.
 
+## How it works
+
+- **Choosing letters:** the game counts how many words contain each letter pair, then picks pairs weighted by that count. Common pairs like "er" come up often. Pairs with fewer than 200 words never do.
+- **Checking words:** the word list is loaded into a set, so lookups are instant even with hundreds of thousands of words.
+- **Game states:** the game is always in one of four states: `start`, `playing`, `boom` or `over`. One loop handles input, updates and drawing for all of them.
+
+Volume and difficulty settings are constants at the top of the `BombpartyGame` class.
+
 ## What changed from the original
 
 | 2024 | 2026 |
@@ -51,6 +59,10 @@ To play the original, run `python bombparty_original.py` from the same folder.
 | Black text on white | A bomb, burning fuse, explosions and screen shake |
 
 The game over sound was also replaced, and the others are quieter.
+
+## Known limits
+
+- The word list is very broad, so it accepts some odd entries, like "aaaa" and "qwerty".
 
 ## Credits
 
